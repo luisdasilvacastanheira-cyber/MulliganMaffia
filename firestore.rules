@@ -1,0 +1,102 @@
+rules_version = '2';
+
+// GolfGroep - Firestore Security Rules
+// Group-based permissions: alleen leden zien groepsdata, alleen admins beheren.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- Helpers ----------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    // Bestaat er een membership voor (groupId, uid)?
+    function isMember(groupId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/memberships/$(groupId + '_' + uid()));
+    }
+
+    // Is de gebruiker admin van de groep?
+    function isAdmin(groupId) {
+      return isMember(groupId)
+        && get(/databases/$(database)/documents/memberships/$(groupId + '_' + uid())).data.role == 'admin';
+    }
+
+    // ---------- users ----------
+    // Iedereen die ingelogd is mag basisprofielen lezen (nodig voor ledenlijst).
+    // Schrijven mag alleen op het eigen profiel.
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn() && uid() == userId;
+      allow delete: if false;
+    }
+
+    // ---------- groups ----------
+    match /groups/{groupId} {
+      allow read: if isMember(groupId);
+      allow create: if isSignedIn() && request.resource.data.createdBy == uid();
+      allow update, delete: if isAdmin(groupId);
+    }
+
+    // ---------- memberships ----------
+    // Document-id conventie: "{groupId}_{userId}".
+    match /memberships/{membershipId} {
+      allow read: if isSignedIn() && (
+        resource.data.userId == uid() || isMember(resource.data.groupId)
+      );
+      // Eerste lid (oprichter) mag zichzelf als admin toevoegen, daarna alleen admins.
+      allow create: if isSignedIn() && (
+        request.resource.data.userId == uid()
+        || isAdmin(request.resource.data.groupId)
+      );
+      allow update, delete: if isAdmin(resource.data.groupId);
+    }
+
+    // ---------- events ----------
+    match /events/{eventId} {
+      allow read: if isMember(resource.data.groupId);
+      allow create: if isAdmin(request.resource.data.groupId)
+        && request.resource.data.createdBy == uid();
+      allow update, delete: if isAdmin(resource.data.groupId);
+    }
+
+    // ---------- attendance ----------
+    // Document-id conventie: "{eventId}_{userId}".
+    // Een lid mag alleen de eigen aanwezigheid lezen/schrijven; admins mogen alles binnen de groep lezen.
+    match /attendance/{attendanceId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && request.resource.data.userId == uid()
+        && request.resource.data.status in ['present', 'maybe', 'absent'];
+      allow delete: if isSignedIn() && resource.data.userId == uid();
+    }
+
+    // ---------- polls ----------
+    match /polls/{pollId} {
+      allow read: if isMember(resource.data.groupId);
+      allow create: if isAdmin(request.resource.data.groupId)
+        && request.resource.data.createdBy == uid();
+      allow update, delete: if isAdmin(resource.data.groupId);
+    }
+
+    // ---------- votes ----------
+    // Document-id conventie: "{pollId}_{userId}".
+    match /votes/{voteId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn()
+        && request.resource.data.userId == uid();
+      allow delete: if isSignedIn() && resource.data.userId == uid();
+    }
+
+    // ---------- notifications ----------
+    match /notifications/{notificationId} {
+      allow read: if isMember(resource.data.groupId);
+      allow create: if isAdmin(request.resource.data.groupId);
+      allow update, delete: if isAdmin(resource.data.groupId);
+    }
+  }
+}

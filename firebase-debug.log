@@ -1,0 +1,46 @@
+[debug] [2026-06-25T17:21:47.341Z] ----------------------------------------------------------------------
+[debug] [2026-06-25T17:21:47.343Z] Command:       /home/luisdasilvacastanheira/.config/nvm/versions/node/v26.4.0/bin/node /home/luisdasilvacastanheira/.config/nvm/versions/node/v26.4.0/bin/firebase projects:create golfgroep --json
+[debug] [2026-06-25T17:21:47.343Z] CLI Version:   15.22.2
+[debug] [2026-06-25T17:21:47.343Z] Platform:      linux
+[debug] [2026-06-25T17:21:47.344Z] Node Version:  v26.4.0
+[debug] [2026-06-25T17:21:47.344Z] Detected Agent: unknown
+[debug] [2026-06-25T17:21:47.344Z] Time:          Thu Jun 25 2026 19:21:47 GMT+0200 (Central European Summer Time)
+[debug] [2026-06-25T17:21:47.344Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-06-25T17:21:47.508Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-06-25T17:21:47.508Z] > authorizing via signed-in user (luis.dasilvacastanheira@gmail.com)
+[debug] [2026-06-25T17:21:47.510Z] Checked if tokens are valid: true, expires at: 1782410608831
+[debug] [2026-06-25T17:21:47.510Z] Checked if tokens are valid: true, expires at: 1782410608831
+[debug] [2026-06-25T17:21:47.511Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects [none]
+[debug] [2026-06-25T17:21:47.511Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"projectId":"golfgroep","name":"golfgroep"}
+[debug] [2026-06-25T17:21:48.727Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects 200
+[debug] [2026-06-25T17:21:48.728Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects {"name":"operations/create_project.global.4965463479061938645"}
+[debug] [2026-06-25T17:21:48.729Z] Checked if tokens are valid: true, expires at: 1782410608831
+[debug] [2026-06-25T17:21:48.729Z] Checked if tokens are valid: true, expires at: 1782410608831
+[debug] [2026-06-25T17:21:48.730Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.4965463479061938645 [none]
+[debug] [2026-06-25T17:21:49.475Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.4965463479061938645 200
+[debug] [2026-06-25T17:21:49.476Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.4965463479061938645 {"name":"operations/create_project.global.4965463479061938645"}
+[debug] [2026-06-25T17:21:49.977Z] [Project Creation Poller] Retrying task index 0
+[debug] [2026-06-25T17:21:49.978Z] Checked if tokens are valid: true, expires at: 1782410608831
+[debug] [2026-06-25T17:21:49.978Z] Checked if tokens are valid: true, expires at: 1782410608831
+[debug] [2026-06-25T17:21:49.979Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.4965463479061938645 [none]
+[debug] [2026-06-25T17:21:50.279Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.4965463479061938645 200
+[debug] [2026-06-25T17:21:50.280Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.4965463479061938645 {"name":"operations/create_project.global.4965463479061938645"}
+[debug] [2026-06-25T17:21:51.281Z] [Project Creation Poller] Retrying task index 0
+[debug] [2026-06-25T17:21:51.281Z] Checked if tokens are valid: true, expires at: 1782410608831
+[debug] [2026-06-25T17:21:51.282Z] Checked if tokens are valid: true, expires at: 1782410608831
+[debug] [2026-06-25T17:21:51.282Z] >>> [apiv2][query] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.4965463479061938645 [none]
+[debug] [2026-06-25T17:21:51.480Z] <<< [apiv2][status] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.4965463479061938645 200
+[debug] [2026-06-25T17:21:51.480Z] <<< [apiv2][body] GET https://cloudresourcemanager.googleapis.com/v1/operations/create_project.global.4965463479061938645 {"name":"operations/create_project.global.4965463479061938645","metadata":{"@type":"type.googleapis.com/google.cloudresourcemanager.v1.ProjectCreationStatus","gettable":true,"ready":true},"done":true,"response":{"@type":"type.googleapis.com/google.cloudresourcemanager.v1.Project","projectNumber":"204802580762","projectId":"golfgroep","lifecycleState":"ACTIVE","name":"golfgroep","createTime":"2026-06-25T17:21:49.566Z"}}
+[debug] [2026-06-25T17:21:51.481Z] Checked if tokens are valid: true, expires at: 1782410608831
+[debug] [2026-06-25T17:21:51.482Z] Checked if tokens are valid: true, expires at: 1782410608831
+[debug] [2026-06-25T17:21:51.482Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1beta1/projects/golfgroep:addFirebase [none]
+[debug] [2026-06-25T17:21:52.910Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1beta1/projects/golfgroep:addFirebase 403
+[debug] [2026-06-25T17:21:52.911Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1beta1/projects/golfgroep:addFirebase {"error":{"code":403,"message":"The caller does not have permission","status":"PERMISSION_DENIED"}}
+[debug] [2026-06-25T17:21:52.912Z] Request to https://firebase.googleapis.com/v1beta1/projects/golfgroep:addFirebase had HTTP Error: 403, The caller does not have permission
+[debug] [2026-06-25T17:21:53.343Z] FirebaseError: Request to https://firebase.googleapis.com/v1beta1/projects/golfgroep:addFirebase had HTTP Error: 403, The caller does not have permission
+    at responseToError (/home/luisdasilvacastanheira/.config/nvm/versions/node/v26.4.0/lib/node_modules/firebase-tools/lib/responseToError.js:53:12)
+    at RetryOperation._fn (/home/luisdasilvacastanheira/.config/nvm/versions/node/v26.4.0/lib/node_modules/firebase-tools/lib/apiv2.js:380:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+[error] 
+[error] Error: Failed to add Firebase to Google Cloud Platform project. See firebase-debug.log for more info.
